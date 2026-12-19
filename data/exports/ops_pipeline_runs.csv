@@ -1,6 +1,3 @@
 run_id,started_at,finished_at,status,source,message
-20261219T212939-855ef7,2026-12-19 21:29:39.4431,2026-12-19 21:29:53.271848,success,http,gold.painel_macro: 108 linhas
-20261219T200604-ab7890,2026-12-19 20:06:04.623441,2026-12-19 20:06:06.901683,failed,fixture,"Falha de qualidade de dados:
-  [bronze] api_contract em dolar: 34 linha(s) - chaves recebidas ['data', 'value'], esperado ['data', 'valor']"
-20261219T200511-e1e0fa,2026-12-19 20:05:11.276288,2026-12-19 20:05:11.819996,success,silver existente,gold.painel_macro: 108 linhas
-20261219T195945-b33ba2,2026-12-19 19:59:45.319726,2026-12-19 20:00:05.156955,success,http,gold.painel_macro: 108 linhas
+20261219T214055-4f354b,2026-12-19 21:40:55.597449,2026-12-19 21:41:01.139278,success,http,gold.painel_macro: 108 linhas
+20261219T203655-880717,2026-12-19 20:36:55.755254,2026-12-19 20:37:10.197004,success,http,gold.painel_macro: 108 linhas

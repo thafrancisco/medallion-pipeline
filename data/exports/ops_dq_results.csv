@@ -1,119 +1,85 @@
 run_id,checked_at,layer,check_name,target,severity,passed,failed_rows,details
-20261219T212939-855ef7,2026-12-19 21:29:52.991354,gold,column_not_empty,igpm,error,true,0,107 valores
-20261219T212939-855ef7,2026-12-19 21:29:52.986832,gold,column_not_empty,dolar_medio,error,true,0,108 valores
-20261219T212939-855ef7,2026-12-19 21:29:52.980807,gold,column_not_empty,ipca,error,true,0,107 valores
-20261219T212939-855ef7,2026-12-19 21:29:52.976076,gold,column_not_empty,selic,error,true,0,108 valores
-20261219T212939-855ef7,2026-12-19 21:29:52.969387,gold,has_rows,painel_macro,error,true,0,108 linhas
-20261219T212939-855ef7,2026-12-19 21:29:51.561966,silver,freshness,selic,error,true,0,ultimo dado 2026-12-19 (0 dias; limite 10)
-20261219T212939-855ef7,2026-12-19 21:29:51.546823,silver,freshness,ipca,error,true,0,ultimo dado 2026-11-01 (48 dias; limite 75)
-20261219T212939-855ef7,2026-12-19 21:29:51.53386,silver,freshness,igpm,error,true,0,ultimo dado 2026-11-01 (48 dias; limite 75)
-20261219T212939-855ef7,2026-12-19 21:29:51.527553,silver,freshness,dolar,error,true,0,ultimo dado 2026-12-18 (1 dias; limite 10)
-20261219T212939-855ef7,2026-12-19 21:29:51.432579,gold,config_valid,painel_macro,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:51.288547,silver,table_not_null,series_long,error,true,0,nulos na tabela
-20261219T212939-855ef7,2026-12-19 21:29:51.284159,silver,table_unique_key,series_long,error,true,0,chave duplicada na tabela
-20261219T212939-855ef7,2026-12-19 21:29:50.918563,silver,range,ibcbr,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.91285,silver,unique_key,ibcbr,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.905032,silver,not_null,ibcbr,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.899369,silver,schema_contract,ibcbr,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.89414,bronze,api_contract,ibcbr,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.888986,silver,range,inpc,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.883715,silver,unique_key,inpc,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.879475,silver,not_null,inpc,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.872713,silver,schema_contract,inpc,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.868412,bronze,api_contract,inpc,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.86323,silver,range,igpm,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.859081,silver,unique_key,igpm,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.85178,silver,not_null,igpm,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.846648,silver,schema_contract,igpm,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.841382,bronze,api_contract,igpm,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.836383,silver,range,ipca,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.831128,silver,unique_key,ipca,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.827036,silver,not_null,ipca,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.821101,silver,schema_contract,ipca,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.813584,bronze,api_contract,ipca,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.803634,silver,range,dolar,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.798338,silver,unique_key,dolar,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.794148,silver,not_null,dolar,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.786787,silver,schema_contract,dolar,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.782031,bronze,api_contract,dolar,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.777148,silver,range,selic,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.773297,silver,unique_key,selic,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.768017,silver,not_null,selic,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.763388,silver,schema_contract,selic,error,true,0,""
-20261219T212939-855ef7,2026-12-19 21:29:50.745322,bronze,api_contract,selic,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.895126,silver,range,ibcbr,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.890865,silver,unique_key,ibcbr,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.885566,silver,not_null,ibcbr,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.881315,silver,schema_contract,ibcbr,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.875743,bronze,api_contract,ibcbr,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.871421,silver,range,inpc,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.866054,silver,unique_key,inpc,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.861067,silver,not_null,inpc,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.855673,silver,schema_contract,inpc,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.850566,bronze,api_contract,inpc,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.843362,silver,range,igpm,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.839121,silver,unique_key,igpm,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.833369,silver,not_null,igpm,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.824343,silver,schema_contract,igpm,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.810293,bronze,api_contract,igpm,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.806112,silver,range,ipca,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.799733,silver,unique_key,ipca,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.7927,silver,not_null,ipca,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.787259,silver,schema_contract,ipca,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.782914,bronze,api_contract,ipca,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.776509,bronze,api_contract,dolar,error,false,34,"chaves recebidas ['data', 'value'], esperado ['data', 'valor']"
-20261219T200604-ab7890,2026-12-19 20:06:06.771696,silver,range,selic,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.766309,silver,unique_key,selic,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.761729,silver,not_null,selic,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.754888,silver,schema_contract,selic,error,true,0,""
-20261219T200604-ab7890,2026-12-19 20:06:06.727164,bronze,api_contract,selic,error,true,0,""
-20261219T200511-e1e0fa,2026-12-19 20:05:11.746206,gold,column_not_empty,igpm,error,true,0,107 valores
-20261219T200511-e1e0fa,2026-12-19 20:05:11.740944,gold,column_not_empty,dolar_medio,error,true,0,108 valores
-20261219T200511-e1e0fa,2026-12-19 20:05:11.736471,gold,column_not_empty,ipca,error,true,0,107 valores
-20261219T200511-e1e0fa,2026-12-19 20:05:11.731164,gold,column_not_empty,selic,error,true,0,108 valores
-20261219T200511-e1e0fa,2026-12-19 20:05:11.726879,gold,has_rows,painel_macro,error,true,0,108 linhas
-20261219T200511-e1e0fa,2026-12-19 20:05:11.642761,silver,freshness,selic,error,true,0,ultimo dado 2026-12-19 (0 dias; limite 10)
-20261219T200511-e1e0fa,2026-12-19 20:05:11.635902,silver,freshness,ipca,error,true,0,ultimo dado 2026-11-01 (48 dias; limite 75)
-20261219T200511-e1e0fa,2026-12-19 20:05:11.631567,silver,freshness,igpm,error,true,0,ultimo dado 2026-11-01 (48 dias; limite 75)
-20261219T200511-e1e0fa,2026-12-19 20:05:11.620528,silver,freshness,dolar,error,true,0,ultimo dado 2026-12-18 (1 dias; limite 10)
-20261219T200511-e1e0fa,2026-12-19 20:05:11.508178,gold,config_valid,painel_macro,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:05.041726,gold,column_not_empty,dolar_medio,error,true,0,108 valores
-20261219T195945-b33ba2,2026-12-19 20:00:05.036655,gold,column_not_empty,ipca,error,true,0,107 valores
-20261219T195945-b33ba2,2026-12-19 20:00:05.026654,gold,column_not_empty,selic,error,true,0,108 valores
-20261219T195945-b33ba2,2026-12-19 20:00:05.021409,gold,has_rows,painel_macro,error,true,0,108 linhas
-20261219T195945-b33ba2,2026-12-19 20:00:04.767173,silver,freshness,selic,error,true,0,ultimo dado 2026-12-19 (0 dias; limite 10)
-20261219T195945-b33ba2,2026-12-19 20:00:04.756111,silver,freshness,ipca,error,true,0,ultimo dado 2026-11-01 (48 dias; limite 75)
-20261219T195945-b33ba2,2026-12-19 20:00:04.739752,silver,freshness,dolar,error,true,0,ultimo dado 2026-12-18 (1 dias; limite 10)
-20261219T195945-b33ba2,2026-12-19 20:00:04.703897,gold,config_valid,painel_macro,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:04.525568,silver,table_not_null,series_long,error,true,0,nulos na tabela
-20261219T195945-b33ba2,2026-12-19 20:00:04.472398,silver,table_unique_key,series_long,error,true,0,chave duplicada na tabela
-20261219T195945-b33ba2,2026-12-19 20:00:04.037654,silver,range,ibcbr,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:04.026456,silver,unique_key,ibcbr,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:04.020273,silver,not_null,ibcbr,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:04.009184,silver,schema_contract,ibcbr,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:04.004164,bronze,api_contract,ibcbr,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.992957,silver,range,inpc,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.987892,silver,unique_key,inpc,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.976623,silver,not_null,inpc,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.971344,silver,schema_contract,inpc,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.959695,bronze,api_contract,inpc,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.954597,silver,range,igpm,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.943411,silver,unique_key,igpm,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.938331,silver,not_null,igpm,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.926993,silver,schema_contract,igpm,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.920877,bronze,api_contract,igpm,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.90743,silver,range,ipca,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.901234,silver,unique_key,ipca,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.890925,silver,not_null,ipca,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.884286,silver,schema_contract,ipca,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.876059,bronze,api_contract,ipca,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.870883,silver,range,dolar,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.860018,silver,unique_key,dolar,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.854873,silver,not_null,dolar,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.842631,silver,schema_contract,dolar,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.837594,bronze,api_contract,dolar,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.825867,silver,range,selic,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.807889,silver,unique_key,selic,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.803764,silver,not_null,selic,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.791918,silver,schema_contract,selic,error,true,0,""
-20261219T195945-b33ba2,2026-12-19 20:00:03.756205,bronze,api_contract,selic,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.135299,gold,column_not_empty,igpm,error,true,0,107 valores
+20261219T214055-4f354b,2026-12-19 21:41:01.134075,gold,column_not_empty,dolar_medio,error,true,0,108 valores
+20261219T214055-4f354b,2026-12-19 21:41:01.132882,gold,column_not_empty,ipca,error,true,0,107 valores
+20261219T214055-4f354b,2026-12-19 21:41:01.131051,gold,column_not_empty,selic,error,true,0,108 valores
+20261219T214055-4f354b,2026-12-19 21:41:01.12986,gold,has_rows,painel_macro,error,true,0,108 linhas
+20261219T214055-4f354b,2026-12-19 21:41:01.1176,silver,freshness,selic,error,true,0,ultimo dado 2026-12-19 (0 dias; limite 10)
+20261219T214055-4f354b,2026-12-19 21:41:01.11654,silver,freshness,ipca,error,true,0,ultimo dado 2026-11-01 (48 dias; limite 75)
+20261219T214055-4f354b,2026-12-19 21:41:01.115443,silver,freshness,igpm,error,true,0,ultimo dado 2026-11-01 (48 dias; limite 75)
+20261219T214055-4f354b,2026-12-19 21:41:01.114269,silver,freshness,dolar,error,true,0,ultimo dado 2026-12-18 (1 dias; limite 10)
+20261219T214055-4f354b,2026-12-19 21:41:01.110442,gold,config_valid,painel_macro,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.1082,silver,table_not_null,series_long,error,true,0,nulos na tabela
+20261219T214055-4f354b,2026-12-19 21:41:01.107033,silver,table_unique_key,series_long,error,true,0,chave duplicada na tabela
+20261219T214055-4f354b,2026-12-19 21:41:01.094449,silver,range,ibcbr,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.093206,silver,unique_key,ibcbr,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.092117,silver,not_null,ibcbr,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.09105,silver,schema_contract,ibcbr,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.089907,bronze,api_contract,ibcbr,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.08879,silver,range,inpc,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.087693,silver,unique_key,inpc,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.086675,silver,not_null,inpc,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.085571,silver,schema_contract,inpc,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.0845,bronze,api_contract,inpc,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.083157,silver,range,igpm,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.081984,silver,unique_key,igpm,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.080889,silver,not_null,igpm,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.079777,silver,schema_contract,igpm,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.078724,bronze,api_contract,igpm,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.077585,silver,range,ipca,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.076449,silver,unique_key,ipca,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.075326,silver,not_null,ipca,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.074205,silver,schema_contract,ipca,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.073146,bronze,api_contract,ipca,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.071898,silver,range,dolar,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.070725,silver,unique_key,dolar,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.069609,silver,not_null,dolar,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.068368,silver,schema_contract,dolar,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.066899,bronze,api_contract,dolar,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.065669,silver,range,selic,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.064525,silver,unique_key,selic,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.063376,silver,not_null,selic,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.061992,silver,schema_contract,selic,error,true,0,""
+20261219T214055-4f354b,2026-12-19 21:41:01.060217,bronze,api_contract,selic,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.193157,gold,column_not_empty,igpm,error,true,0,107 valores
+20261219T203655-880717,2026-12-19 20:37:10.192077,gold,column_not_empty,dolar_medio,error,true,0,108 valores
+20261219T203655-880717,2026-12-19 20:37:10.191047,gold,column_not_empty,ipca,error,true,0,107 valores
+20261219T203655-880717,2026-12-19 20:37:10.190006,gold,column_not_empty,selic,error,true,0,108 valores
+20261219T203655-880717,2026-12-19 20:37:10.188797,gold,has_rows,painel_macro,error,true,0,108 linhas
+20261219T203655-880717,2026-12-19 20:37:10.177611,silver,freshness,selic,error,true,0,ultimo dado 2026-12-19 (0 dias; limite 10)
+20261219T203655-880717,2026-12-19 20:37:10.176399,silver,freshness,ipca,error,true,0,ultimo dado 2026-11-01 (48 dias; limite 75)
+20261219T203655-880717,2026-12-19 20:37:10.175357,silver,freshness,igpm,error,true,0,ultimo dado 2026-11-01 (48 dias; limite 75)
+20261219T203655-880717,2026-12-19 20:37:10.17424,silver,freshness,dolar,error,true,0,ultimo dado 2026-12-18 (1 dias; limite 10)
+20261219T203655-880717,2026-12-19 20:37:10.170459,gold,config_valid,painel_macro,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.168219,silver,table_not_null,series_long,error,true,0,nulos na tabela
+20261219T203655-880717,2026-12-19 20:37:10.167072,silver,table_unique_key,series_long,error,true,0,chave duplicada na tabela
+20261219T203655-880717,2026-12-19 20:37:10.155176,silver,range,ibcbr,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.154198,silver,unique_key,ibcbr,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.153068,silver,not_null,ibcbr,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.151976,silver,schema_contract,ibcbr,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.150723,bronze,api_contract,ibcbr,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.149532,silver,range,inpc,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.148299,silver,unique_key,inpc,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.147128,silver,not_null,inpc,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.146033,silver,schema_contract,inpc,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.14502,bronze,api_contract,inpc,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.144005,silver,range,igpm,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.142836,silver,unique_key,igpm,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.141723,silver,not_null,igpm,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.140694,silver,schema_contract,igpm,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.139642,bronze,api_contract,igpm,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.138599,silver,range,ipca,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.137491,silver,unique_key,ipca,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.136371,silver,not_null,ipca,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.135314,silver,schema_contract,ipca,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.13426,bronze,api_contract,ipca,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.133181,silver,range,dolar,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.132087,silver,unique_key,dolar,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.130658,silver,not_null,dolar,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.129502,silver,schema_contract,dolar,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.128439,bronze,api_contract,dolar,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.127374,silver,range,selic,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.126266,silver,unique_key,selic,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.125103,silver,not_null,selic,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.123898,silver,schema_contract,selic,error,true,0,""
+20261219T203655-880717,2026-12-19 20:37:10.122119,bronze,api_contract,selic,error,true,0,""
