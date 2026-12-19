@@ -1,0 +1,51 @@
+# Catalogo de series que o pipeline traz para a Bronze/Silver.
+# A Gold (config/gold_painel.yaml) escolhe quais dessas series viram coluna.
+# Para ver mais codigos: https://www3.bcb.gov.br/sgspub/  (busque a serie e copie o "codigo")
+api:
+  base_url: "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{code}/dados"
+  start_date: "2018-01-01"   # primeira carga
+  lookback_days: 45          # nas cargas seguintes, rebusca os ultimos N dias (pega revisoes)
+
+series:
+  selic:
+    code: 432
+    descricao: "Meta Selic (% a.a.)"
+    freq: D
+    min: 0
+    max: 50
+    max_age_days: 10
+  dolar:
+    code: 1
+    descricao: "Dolar comercial - venda (R$)"
+    freq: D
+    min: 0.5
+    max: 10
+    max_age_days: 10
+  ipca:
+    code: 433
+    descricao: "IPCA - variacao mensal (%)"
+    freq: M
+    min: -2
+    max: 5
+    max_age_days: 75
+  igpm:
+    code: 189
+    descricao: "IGP-M - variacao mensal (%)"
+    freq: M
+    min: -5
+    max: 10
+    max_age_days: 75
+  inpc:
+    code: 188
+    descricao: "INPC - variacao mensal (%)"
+    freq: M
+    min: -2
+    max: 5
+    max_age_days: 75
+  ibcbr:
+    code: 24363
+    descricao: "IBC-Br - indice de atividade economica"
+    freq: M
+    min: 50
+    max: 300
+    max_age_days: 130

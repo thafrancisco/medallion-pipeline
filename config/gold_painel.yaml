@@ -1,0 +1,15 @@
+gold_table: painel_macro
+grain: mensal          # diario | semanal | mensal | trimestral | anual
+columns:
+  - name: selic
+    serie: selic
+    agg: last          # last | first | avg | sum | min | max
+  - name: ipca
+    serie: ipca
+    agg: last
+  - name: dolar_medio
+    serie: dolar
+    agg: avg
+  - name: igpm
+    serie: igpm
+    agg: last

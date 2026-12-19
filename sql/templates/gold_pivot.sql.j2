@@ -1,0 +1,11 @@
+-- GERADO AUTOMATICAMENTE a partir de {{ config_name }}. Nao edite a mao.
+create or replace table gold.{{ table }} as
+select
+    cast(date_trunc('{{ trunc }}', data) as date) as periodo
+{% for c in columns %}
+    , {{ c.agg_sql }} filter (where serie_id = '{{ c.serie }}') as {{ c.name }}
+{% endfor %}
+from silver.series_long
+where serie_id in ({{ series_sql }})
+group by 1
+order by 1
