@@ -1,6 +1,6 @@
 # Pipeline Medallion com Gold configurável (BCB + DuckDB)
 
-![pipeline](https://github.com/thafrancisco/medallion-pipeline-bcb/actions/workflows/pipeline.yml/badge.svg)
+![pipeline](https://github.com/thafrancisco/medallion-pipeline/actions/workflows/pipeline.yml/badge.svg)
 
 Pipeline de engenharia analítica que coleta séries macroeconômicas da **API pública do Banco Central (SGS)**,
 organiza em **Bronze → Silver → Gold** e só entrega o número ao Power BI **depois de passar por testes de qualidade**.
@@ -117,10 +117,3 @@ generated/     SQL gerado da Gold
 data/exports/  CSV/Parquet para o Power BI
 docs/          prints usados neste README
 ```
-
-## Próximos passos
-
-- Dashboard no Power BI consumindo `painel_macro.csv`, fechando o fluxo "dado confiável antes de chegar ao painel".
-- Migrar as transformações para dbt (`dbt-duckdb`) mantendo os mesmos testes.
-- Testes de contrato específicos por série e relatório de qualidade em HTML.
-

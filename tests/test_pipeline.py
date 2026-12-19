@@ -5,10 +5,27 @@ import yaml
 from medallion import config, run
 from medallion.ops import DataQualityError
 
+BASE_COLUMNS = [
+    {"name": "selic", "serie": "selic", "agg": "last"},
+    {"name": "ipca", "serie": "ipca", "agg": "last"},
+    {"name": "dolar_medio", "serie": "dolar", "agg": "avg"},
+]
+
+
+def write_gold(path, columns, table="painel_macro"):
+    path.write_text(yaml.safe_dump({"gold_table": table, "grain": "mensal", "columns": columns}))
+    return path
+
 
 @pytest.fixture
 def env(tmp_path):
-    return dict(db_path=tmp_path / "w.duckdb", export_dir=tmp_path / "exp", generated_dir=tmp_path / "gen")
+    # Os testes usam a PROPRIA config da Gold: mudar config/gold_painel.yaml nao quebra os testes.
+    return dict(
+        db_path=tmp_path / "w.duckdb",
+        export_dir=tmp_path / "exp",
+        generated_dir=tmp_path / "gen",
+        gold_config=write_gold(tmp_path / "base_gold.yaml", BASE_COLUMNS),
+    )
 
 
 def q(env, sql):
@@ -21,12 +38,6 @@ def q(env, sql):
 
 def cols(env, table="painel_macro"):
     return [r[0] for r in q(env, f"select column_name from information_schema.columns where table_name='{table}' order by ordinal_position")]
-
-
-def write_gold(tmp_path, columns, table="painel_macro"):
-    p = tmp_path / "gold.yaml"
-    p.write_text(yaml.safe_dump({"gold_table": table, "grain": "mensal", "columns": columns}))
-    return p
 
 
 def test_happy_path(env):
@@ -47,28 +58,28 @@ def test_idempotent(env):
 
 def test_gold_follows_yaml_without_code_changes(env, tmp_path):
     run.run_pipeline(source="fixture", **env)
-    new = write_gold(tmp_path, [
+    new = write_gold(tmp_path / "new_gold.yaml", [
         {"name": "ipca", "serie": "ipca", "agg": "last"},
         {"name": "igpm", "serie": "igpm", "agg": "last"},
         {"name": "dolar_max", "serie": "dolar", "agg": "max"},
     ])
-    run.run_pipeline(gold_only=True, gold_config=new, **env)
+    run.run_pipeline(gold_only=True, **{**env, "gold_config": new})
     assert cols(env) == ["periodo", "ipca", "igpm", "dolar_max"]
 
 
 def test_unknown_serie_is_blocked_and_old_gold_survives(env, tmp_path):
     run.run_pipeline(source="fixture", **env)
-    bad = write_gold(tmp_path, [{"name": "x", "serie": "nao_existe", "agg": "last"}])
+    bad = write_gold(tmp_path / "bad_gold.yaml", [{"name": "x", "serie": "nao_existe", "agg": "last"}])
     with pytest.raises(DataQualityError):
-        run.run_pipeline(gold_only=True, gold_config=bad, **env)
+        run.run_pipeline(gold_only=True, **{**env, "gold_config": bad})
     assert cols(env) == ["periodo", "selic", "ipca", "dolar_medio"]
 
 
 def test_invalid_aggregation_is_blocked(env, tmp_path):
     run.run_pipeline(source="fixture", **env)
-    bad = write_gold(tmp_path, [{"name": "x", "serie": "selic", "agg": "mediana"}])
+    bad = write_gold(tmp_path / "bad_gold.yaml", [{"name": "x", "serie": "selic", "agg": "mediana"}])
     with pytest.raises(DataQualityError):
-        run.run_pipeline(gold_only=True, gold_config=bad, **env)
+        run.run_pipeline(gold_only=True, **{**env, "gold_config": bad})
 
 
 @pytest.mark.parametrize("sim,check", [
@@ -87,3 +98,11 @@ def test_bad_data_never_reaches_silver(env, sim, check):
 def test_catalog_has_required_fields():
     for s, c in config.load_sources()["series"].items():
         assert {"code", "freq", "min", "max", "max_age_days"} <= set(c), s
+
+
+def test_real_gold_config_is_valid():
+    # Protege VOCE: se o config/gold_painel.yaml real tiver erro de indentacao ou serie inexistente, o CI avisa.
+    from medallion import gold
+    cfg = config.load_gold()
+    available = config.load_sources()["series"].keys()
+    assert all(r.passed for r in gold.validate_config(cfg, available))
