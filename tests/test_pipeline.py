@@ -106,3 +106,12 @@ def test_real_gold_config_is_valid():
     cfg = config.load_gold()
     available = config.load_sources()["series"].keys()
     assert all(r.passed for r in gold.validate_config(cfg, available))
+
+
+def test_ops_tables_are_exported_even_when_run_fails(env):
+    with pytest.raises(DataQualityError):
+        run.run_pipeline(source="fixture", simulate="drift", **env)
+    runs = (env["export_dir"] / "ops_pipeline_runs.csv").read_text()
+    dq = (env["export_dir"] / "ops_dq_results.csv").read_text()
+    assert "failed" in runs
+    assert "api_contract" in dq and "false" in dq

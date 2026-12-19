@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "visual12",
+  "position": {
+    "x": 20,
+    "y": 200,
+    "z": 12,
+    "height": 220,
+    "width": 1240,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Execucoes"
+                    }
+                  },
+                  "Property": "started_at"
+                }
+              },
+              "queryRef": "Execucoes.started_at",
+              "nativeQueryRef": "started_at"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Execucoes"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "Execucoes.status",
+              "nativeQueryRef": "status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Execucoes"
+                    }
+                  },
+                  "Property": "source"
+                }
+              },
+              "queryRef": "Execucoes.source",
+              "nativeQueryRef": "source"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Execucoes"
+                    }
+                  },
+                  "Property": "message"
+                }
+              },
+              "queryRef": "Execucoes.message",
+              "nativeQueryRef": "message"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Histórico de execuções'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

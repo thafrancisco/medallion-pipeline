@@ -1,0 +1,13 @@
+{
+  "name": "Macro Escuro",
+  "dataColors": ["#38BDF8", "#F59E0B", "#34D399", "#F472B6", "#A78BFA", "#FB7185", "#2DD4BF", "#FACC15"],
+  "background": "#1E293B",
+  "foreground": "#E2E8F0",
+  "tableAccent": "#38BDF8",
+  "good": "#34D399",
+  "neutral": "#F59E0B",
+  "bad": "#F87171",
+  "maximum": "#38BDF8",
+  "center": "#F59E0B",
+  "minimum": "#334155"
+}

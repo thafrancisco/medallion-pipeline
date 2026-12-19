@@ -1,0 +1,83 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "visual06",
+  "position": {
+    "x": 660,
+    "y": 200,
+    "z": 6,
+    "height": 240,
+    "width": 600,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Gold"
+                    }
+                  },
+                  "Property": "periodo"
+                }
+              },
+              "queryRef": "Gold.periodo",
+              "nativeQueryRef": "periodo"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Gold"
+                        }
+                      },
+                      "Property": "ipca"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Gold.ipca",
+              "nativeQueryRef": "ipca"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'IPCA mensal (%)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "visual13",
+  "position": {
+    "x": 20,
+    "y": 440,
+    "z": 13,
+    "height": 260,
+    "width": 1240,
+    "tabOrder": 13
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Testes"
+                    }
+                  },
+                  "Property": "layer"
+                }
+              },
+              "queryRef": "Testes.layer",
+              "nativeQueryRef": "layer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Testes"
+                    }
+                  },
+                  "Property": "check_name"
+                }
+              },
+              "queryRef": "Testes.check_name",
+              "nativeQueryRef": "check_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Testes"
+                    }
+                  },
+                  "Property": "target"
+                }
+              },
+              "queryRef": "Testes.target",
+              "nativeQueryRef": "target"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Testes"
+                    }
+                  },
+                  "Property": "passed"
+                }
+              },
+              "queryRef": "Testes.passed",
+              "nativeQueryRef": "passed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Testes"
+                    }
+                  },
+                  "Property": "failed_rows"
+                }
+              },
+              "queryRef": "Testes.failed_rows",
+              "nativeQueryRef": "failed_rows"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Testes"
+                    }
+                  },
+                  "Property": "details"
+                }
+              },
+              "queryRef": "Testes.details",
+              "nativeQueryRef": "details"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Testes (filtre passed = False para ver só as falhas)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+table Execucoes
+
+	column run_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column started_at
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn:ss
+		summarizeBy: none
+		sourceColumn: started_at
+
+	column finished_at
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn:ss
+		summarizeBy: none
+		sourceColumn: finished_at
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	column source
+		dataType: string
+		summarizeBy: none
+		sourceColumn: source
+
+	column message
+		dataType: string
+		summarizeBy: none
+		sourceColumn: message
+
+	measure 'Último Run' = MAXX(TOPN(1, ALL(Execucoes), Execucoes[started_at], DESC), Execucoes[run_id])
+
+	measure 'Status Última Execução' = MAXX(TOPN(1, ALL(Execucoes), Execucoes[started_at], DESC), Execucoes[status])
+
+	measure 'Execuções com Falha' = CALCULATE(COUNTROWS(Execucoes), Execucoes[status] = "failed")
+		formatString: 0
+
+	partition Execucoes = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/thafrancisco/medallion-pipeline/main/data/exports/ops_pipeline_runs.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"started_at", type datetime}, {"finished_at", type datetime}}, "en-US")
+				in
+				    Tipos
+

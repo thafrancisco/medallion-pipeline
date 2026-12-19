@@ -1,0 +1,54 @@
+table Gold
+
+	column periodo
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: periodo
+
+	column selic
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: selic
+
+	column ipca
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: ipca
+
+	column dolar_medio
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: dolar_medio
+
+	column igpm
+		dataType: double
+		summarizeBy: sum
+		sourceColumn: igpm
+
+	measure 'Selic Atual' = LASTNONBLANKVALUE(Gold[periodo], MAX(Gold[selic]))
+		formatString: 0.00
+
+	measure 'Dólar Atual' = LASTNONBLANKVALUE(Gold[periodo], MAX(Gold[dolar_medio]))
+		formatString: 0.00
+
+	measure 'IPCA 12m' =
+			VAR UltimaData = MAXX(FILTER(ALLSELECTED(Gold), NOT ISBLANK(Gold[ipca])), Gold[periodo])
+			VAR Janela = FILTER(ALLSELECTED(Gold), Gold[periodo] > EDATE(UltimaData, -12) && Gold[periodo] <= UltimaData)
+			RETURN IF(COUNTROWS(Janela) = 12, PRODUCTX(Janela, 1 + Gold[ipca] / 100) - 1)
+		formatString: 0.00%
+
+	measure 'Juro Real' = DIVIDE(1 + [Selic Atual] / 100, 1 + [IPCA 12m]) - 1
+		formatString: 0.00%
+
+	partition Gold = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/thafrancisco/medallion-pipeline/main/data/exports/painel_macro.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Indicadores = List.Select(Table.ColumnNames(Cabecalho), each _ <> "periodo"),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"periodo", type date}} & List.Transform(Indicadores, each {_, type number}), "en-US")
+				in
+				    Tipos
+

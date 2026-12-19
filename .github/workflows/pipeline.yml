@@ -29,13 +29,15 @@ jobs:
           key: warehouse-${{ github.run_id }}
           restore-keys: warehouse-
       - name: Roda o pipeline com a API real do BCB
+        id: pipeline
         env:
           ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -m medallion.run --source http
       - run: python -m medallion.peek
-      - name: Publica a Gold atualizada no repositorio
+      - name: Publica a Gold e o historico de qualidade no repositorio
+        if: always() && steps.pipeline.outcome != 'skipped'
         run: |
           git config user.name "pipeline-bot"
           git config user.email "pipeline-bot@users.noreply.github.com"

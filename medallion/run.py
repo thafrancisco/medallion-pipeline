@@ -11,6 +11,16 @@ from .ops import DataQualityError, RunLogger, raise_on_errors
 log = logging.getLogger("medallion")
 
 
+def export_ops(con, export_dir: Path, last_runs: int = 30) -> None:
+    """Exporta o historico de execucoes e de testes para alimentar a pagina 'Qualidade dos dados' do Power BI."""
+    export_dir.mkdir(parents=True, exist_ok=True)
+    runs = "(select run_id from ops.pipeline_runs order by started_at desc limit %d)" % last_runs
+    con.execute(f"copy (select * from ops.pipeline_runs where run_id in {runs} order by started_at desc) "
+                f"to '{(export_dir / 'ops_pipeline_runs.csv').as_posix()}' (header, delimiter ',')")
+    con.execute(f"copy (select * from ops.dq_results where run_id in {runs} order by checked_at desc) "
+                f"to '{(export_dir / 'ops_dq_results.csv').as_posix()}' (header, delimiter ',')")
+
+
 def run_pipeline(source="http", simulate=None, gold_only=False, db_path=None,
                  sources_config=None, gold_config=None, export_dir=None, generated_dir=None) -> str:
     export_dir = Path(export_dir or config.ROOT / "data" / "exports")
@@ -54,6 +64,10 @@ def run_pipeline(source="http", simulate=None, gold_only=False, db_path=None,
         rl.finish("failed", str(e))
         raise
     finally:
+        try:
+            export_ops(con, export_dir)  # exporta mesmo quando a execucao falha: a falha aparece no painel
+        except Exception as e:  # noqa: BLE001
+            log.warning("nao consegui exportar tabelas ops: %s", e)
         con.close()
 
 

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "visual10",
+  "position": {
+    "x": 640,
+    "y": 70,
+    "z": 10,
+    "height": 110,
+    "width": 290,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Testes"
+                    }
+                  },
+                  "Property": "Falhas Última Execução"
+                }
+              },
+              "queryRef": "Testes.Falhas Última Execução",
+              "nativeQueryRef": "Falhas Última Execução"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Falhas'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

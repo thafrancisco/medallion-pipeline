@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "visual11",
+  "position": {
+    "x": 950,
+    "y": 70,
+    "z": 11,
+    "height": 110,
+    "width": 290,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Testes"
+                    }
+                  },
+                  "Property": "Aprovação Última Execução"
+                }
+              },
+              "queryRef": "Testes.Aprovação Última Execução",
+              "nativeQueryRef": "Aprovação Última Execução"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Aprovação'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

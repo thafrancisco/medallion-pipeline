@@ -1,0 +1,68 @@
+table Testes
+
+	column run_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column checked_at
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn:ss
+		summarizeBy: none
+		sourceColumn: checked_at
+
+	column layer
+		dataType: string
+		summarizeBy: none
+		sourceColumn: layer
+
+	column check_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: check_name
+
+	column target
+		dataType: string
+		summarizeBy: none
+		sourceColumn: target
+
+	column severity
+		dataType: string
+		summarizeBy: none
+		sourceColumn: severity
+
+	column passed
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: passed
+
+	column failed_rows
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: failed_rows
+
+	column details
+		dataType: string
+		summarizeBy: none
+		sourceColumn: details
+
+	measure 'Testes Última Execução' = CALCULATE(COUNTROWS(Testes), ALL(Testes), Testes[run_id] = [Último Run])
+		formatString: 0
+
+	measure 'Falhas Última Execução' = CALCULATE(COUNTROWS(Testes), ALL(Testes), Testes[run_id] = [Último Run], Testes[passed] = FALSE())
+		formatString: 0
+
+	measure 'Aprovação Última Execução' = DIVIDE([Testes Última Execução] - [Falhas Última Execução], [Testes Última Execução])
+		formatString: 0%
+
+	partition Testes = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(Web.Contents("https://raw.githubusercontent.com/thafrancisco/medallion-pipeline/main/data/exports/ops_dq_results.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"checked_at", type datetime}, {"passed", type logical}, {"failed_rows", Int64.Type}}, "en-US")
+				in
+				    Tipos
+

@@ -1,0 +1,3 @@
+relationship testes_execucoes
+	fromColumn: Testes.run_id
+	toColumn: Execucoes.run_id
