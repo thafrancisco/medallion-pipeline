@@ -156,13 +156,3 @@ data/exports/  CSV/Parquet consumidos pelo Power BI
 powerbi/       painel_macro.pbip (modelo semântico em TMDL + relatório)
 docs/          prints usados neste README
 ```
-
-## Próximos passos
-
-- Migrar as transformações para dbt (`dbt-duckdb`) mantendo os mesmos testes.
-- Testes de contrato específicos por série e relatório de qualidade em HTML.
-- Publicar o painel no Power BI Service com atualização agendada.
-
-## Autor
-
-**Thamirys Francisco** · [GitHub](https://github.com/thafrancisco)
