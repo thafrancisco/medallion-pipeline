@@ -1,0 +1,78 @@
+table _Medidas
+	lineageTag: f90f5b38-c54e-4e65-ae2e-1fc7834c6b71
+
+	measure 'Selic Atual' = LASTNONBLANKVALUE(Gold[periodo], MAX(Gold[selic]))
+		formatString: 0.00
+		displayFolder: 1 Panorama macro\Indicadores
+		lineageTag: dee17eca-fa1a-485e-81f6-a8e6fef5be6f
+
+	measure 'Dólar Atual' = LASTNONBLANKVALUE(Gold[periodo], MAX(Gold[dolar_medio]))
+		formatString: 0.00
+		displayFolder: 1 Panorama macro\Indicadores
+		lineageTag: abdfdae1-6bfd-4b23-8b47-7306432731cf
+
+	measure 'IPCA 12m' =
+			VAR UltimaData = MAXX(FILTER(ALLSELECTED(Gold), NOT ISBLANK(Gold[ipca])), Gold[periodo])
+			VAR Janela = FILTER(ALLSELECTED(Gold), Gold[periodo] > EDATE(UltimaData, -12) && Gold[periodo] <= UltimaData)
+			RETURN IF(COUNTROWS(Janela) = 12, PRODUCTX(Janela, 1 + Gold[ipca] / 100) - 1)
+		formatString: 0.00%
+		displayFolder: 1 Panorama macro\Indicadores
+		lineageTag: 4299c300-443f-4c41-b223-a638761f3dee
+
+	measure 'Juro Real' = DIVIDE(1 + [Selic Atual] / 100, 1 + [IPCA 12m]) - 1
+		formatString: 0.00%
+		displayFolder: 1 Panorama macro\Juros
+		lineageTag: 4bc586a6-ea9f-4039-b438-ab27ea4b0265
+
+	measure 'Último Run' = MAXX(TOPN(1, ALL(Execucoes), Execucoes[started_at], DESC), Execucoes[run_id])
+		displayFolder: 2 Qualidade dos dados\Última execução
+		lineageTag: d06bf136-2154-4f70-a76a-63b8dd5088f0
+
+	measure 'Status Última Execução' = MAXX(TOPN(1, ALL(Execucoes), Execucoes[started_at], DESC), Execucoes[status])
+		displayFolder: 2 Qualidade dos dados\Última execução
+		lineageTag: 4cb84242-eb59-42c7-9b85-8507b8fb5631
+
+	measure 'Testes Última Execução' =
+			VAR r = [Último Run]
+			RETURN CALCULATE(COUNTROWS(Testes), ALL(Testes), Testes[run_id] = r)
+		formatString: 0
+		displayFolder: 2 Qualidade dos dados\Última execução
+		lineageTag: 6b808774-2d98-4895-aa6b-26d246d2bfe5
+
+	measure 'Falhas Última Execução' =
+			VAR r = [Último Run]
+			RETURN CALCULATE(COUNTROWS(Testes), ALL(Testes), Testes[run_id] = r, Testes[passed] = FALSE())
+		formatString: 0
+		displayFolder: 2 Qualidade dos dados\Última execução
+		lineageTag: 23e7a4c3-e782-4919-8d28-f4668ad5af7c
+
+	measure 'Aprovação Última Execução' = DIVIDE([Testes Última Execução] - [Falhas Última Execução], [Testes Última Execução])
+		formatString: 0%
+		displayFolder: 2 Qualidade dos dados\Última execução
+		lineageTag: e8e02ee1-4460-4742-b2bb-eee3e3cf1486
+
+	measure 'Execuções com Falha' = CALCULATE(COUNTROWS(Execucoes), Execucoes[status] = "failed")
+		formatString: 0
+		displayFolder: 2 Qualidade dos dados\Histórico
+		lineageTag: ce595821-1049-4cee-8914-e941137ee992
+
+	measure 'Testes no Histórico' = COUNTROWS(Testes)
+		formatString: 0
+		displayFolder: 2 Qualidade dos dados\Histórico
+		lineageTag: e3a81ab7-b793-4900-9d50-a33bc56e7d29
+
+	column x
+		dataType: string
+		isHidden
+		lineageTag: 7069b368-89a1-45d4-a140-dc7d59fca601
+		summarizeBy: none
+		sourceColumn: x
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = #table(type table [x = text], {})
+				in
+				    Fonte
+

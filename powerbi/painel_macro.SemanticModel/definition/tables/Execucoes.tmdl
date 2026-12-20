@@ -1,43 +1,53 @@
 table Execucoes
+	lineageTag: 22f14965-05d5-4303-b2bf-5eaa35ac6dea
 
 	column run_id
 		dataType: string
+		lineageTag: 9e86fbc8-d68b-4242-86ff-1f9d8a927901
 		summarizeBy: none
 		sourceColumn: run_id
 
 	column started_at
 		dataType: dateTime
-		formatString: dd/mm/yyyy hh:nn:ss
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: b42ef73c-26b7-4a7f-87e6-39b45db184ac
 		summarizeBy: none
 		sourceColumn: started_at
 
+		variation Variação
+			isDefault
+			relationship: 25ac3572-829e-4acb-9b39-94da73623f81
+			defaultHierarchy: LocalDateTable_5ad972f8-85d5-4ca2-92ed-7068ec8e6df0.'Date Hierarchy'
+
 	column finished_at
 		dataType: dateTime
-		formatString: dd/mm/yyyy hh:nn:ss
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: e92b8cca-d8df-44de-9cac-4148e15f8c69
 		summarizeBy: none
 		sourceColumn: finished_at
 
+		variation Variação
+			isDefault
+			relationship: 8d900a0d-aefd-45f1-9f9e-c2e787fef43d
+			defaultHierarchy: LocalDateTable_4aae994a-a8e5-4a76-8ba5-12aaf374802b.'Date Hierarchy'
+
 	column status
 		dataType: string
+		lineageTag: ab8048f9-075e-4cf6-b68f-dcee700cedee
 		summarizeBy: none
 		sourceColumn: status
 
 	column source
 		dataType: string
+		lineageTag: 16212383-7f94-47c5-94e2-1cbd9f12dd32
 		summarizeBy: none
 		sourceColumn: source
 
 	column message
 		dataType: string
+		lineageTag: adac4e8f-107e-427b-b07a-46f38a9ac078
 		summarizeBy: none
 		sourceColumn: message
-
-	measure 'Último Run' = MAXX(TOPN(1, ALL(Execucoes), Execucoes[started_at], DESC), Execucoes[run_id])
-
-	measure 'Status Última Execução' = MAXX(TOPN(1, ALL(Execucoes), Execucoes[started_at], DESC), Execucoes[status])
-
-	measure 'Execuções com Falha' = CALCULATE(COUNTROWS(Execucoes), Execucoes[status] = "failed")
-		formatString: 0
 
 	partition Execucoes = m
 		mode: import

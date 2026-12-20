@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 817.00693295495125,
+            "y": 36.120587677544847
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "f90f5b38-c54e-4e65-ae2e-1fc7834c6b71",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 148.24117535508969
+          },
+          "nodeIndex": "Execucoes",
+          "nodeLineageTag": "22f14965-05d5-4303-b2bf-5eaa35ac6dea",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1224.7003071145518,
+            "y": 86.120587677544847
+          },
+          "nodeIndex": "Gold",
+          "nodeLineageTag": "b605d38a-07dd-457a-a891-41fdd0394818",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 409.3135587953509,
+            "y": 0
+          },
+          "nodeIndex": "Testes",
+          "nodeLineageTag": "fc6bf2de-252f-47e8-866d-acc991a70c28",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

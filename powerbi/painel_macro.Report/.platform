@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "painel_macro"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0b11f5ad-a9ad-446a-b782-b569e43a0a8a"
+  }
+}

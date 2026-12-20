@@ -1,60 +1,66 @@
 table Testes
+	lineageTag: fc6bf2de-252f-47e8-866d-acc991a70c28
 
 	column run_id
 		dataType: string
+		lineageTag: 02d7a1c1-bf34-4dc6-aac4-1b35fcfc8a7c
 		summarizeBy: none
 		sourceColumn: run_id
 
 	column checked_at
 		dataType: dateTime
-		formatString: dd/mm/yyyy hh:nn:ss
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: 35612eaf-47c4-4755-9221-d8d3c87d4967
 		summarizeBy: none
 		sourceColumn: checked_at
 
+		variation Variação
+			isDefault
+			relationship: ca2fe518-dd97-4d2f-ae59-c4de83ecba7a
+			defaultHierarchy: LocalDateTable_bf6b1ed9-0fed-4e88-a0b0-c3d91a37778d.'Date Hierarchy'
+
 	column layer
 		dataType: string
+		lineageTag: 3ef86cc0-d606-4aea-abe3-5bd41180346b
 		summarizeBy: none
 		sourceColumn: layer
 
 	column check_name
 		dataType: string
+		lineageTag: a446b2dd-bc60-47df-93f7-9ae476b2d721
 		summarizeBy: none
 		sourceColumn: check_name
 
 	column target
 		dataType: string
+		lineageTag: f53251bf-80a8-4f31-9090-137a87499e6d
 		summarizeBy: none
 		sourceColumn: target
 
 	column severity
 		dataType: string
+		lineageTag: 31a75c5e-c7a6-4f7d-a0d2-3163b8e9ce1b
 		summarizeBy: none
 		sourceColumn: severity
 
 	column passed
 		dataType: boolean
+		lineageTag: aa4a44dd-d872-47f9-8a3d-0b436e848cd4
 		summarizeBy: none
 		sourceColumn: passed
 
 	column failed_rows
 		dataType: int64
 		formatString: 0
+		lineageTag: 46c8e980-f77f-4df8-a7ff-dbfb07cae113
 		summarizeBy: sum
 		sourceColumn: failed_rows
 
 	column details
 		dataType: string
+		lineageTag: 3006628f-2644-45d5-a939-d18d76d08dbc
 		summarizeBy: none
 		sourceColumn: details
-
-	measure 'Testes Última Execução' = CALCULATE(COUNTROWS(Testes), ALL(Testes), Testes[run_id] = [Último Run])
-		formatString: 0
-
-	measure 'Falhas Última Execução' = CALCULATE(COUNTROWS(Testes), ALL(Testes), Testes[run_id] = [Último Run], Testes[passed] = FALSE())
-		formatString: 0
-
-	measure 'Aprovação Última Execução' = DIVIDE([Testes Última Execução] - [Falhas Última Execução], [Testes Última Execução])
-		formatString: 0%
 
 	partition Testes = m
 		mode: import

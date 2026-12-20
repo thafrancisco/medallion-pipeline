@@ -1,3 +1,24 @@
 relationship testes_execucoes
 	fromColumn: Testes.run_id
 	toColumn: Execucoes.run_id
+
+relationship e619078b-d378-4c0a-b92f-34015e88bc98
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Gold.periodo
+	toColumn: LocalDateTable_2894994f-83b8-4801-8476-c751d5942a8e.Date
+
+relationship 25ac3572-829e-4acb-9b39-94da73623f81
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Execucoes.started_at
+	toColumn: LocalDateTable_5ad972f8-85d5-4ca2-92ed-7068ec8e6df0.Date
+
+relationship 8d900a0d-aefd-45f1-9f9e-c2e787fef43d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Execucoes.finished_at
+	toColumn: LocalDateTable_4aae994a-a8e5-4a76-8ba5-12aaf374802b.Date
+
+relationship ca2fe518-dd97-4d2f-ae59-c4de83ecba7a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Testes.checked_at
+	toColumn: LocalDateTable_bf6b1ed9-0fed-4e88-a0b0-c3d91a37778d.Date
+

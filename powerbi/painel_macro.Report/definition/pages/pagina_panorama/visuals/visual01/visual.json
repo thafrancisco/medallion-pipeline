@@ -1,60 +1,64 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "visual01",
   "position": {
-    "x": 20,
-    "y": 70,
-    "z": 1,
-    "height": 110,
-    "width": 290,
-    "tabOrder": 1
+    "x": 24.516129032258064,
+    "y": 14.193548387096774,
+    "z": 0,
+    "height": 105.80645161290322,
+    "width": 771.61290322580646,
+    "tabOrder": 0
   },
   "visual": {
-    "visualType": "card",
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Gold"
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Painel Macroeconômico Brasil",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "22pt",
+                      "color": "#ffd400"
                     }
-                  },
-                  "Property": "Selic Atual"
-                }
+                  }
+                ]
               },
-              "queryRef": "Gold.Selic Atual",
-              "nativeQueryRef": "Selic Atual"
-            }
-          ]
+              {
+                "textRuns": [
+                  {
+                    "value": "Fonte: Banco Central (SGS)  ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#ffd400"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
         }
-      }
+      ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
-      "title": [
+      "background": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Selic atual (% a.a.)'"
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -1,45 +1,47 @@
 table Gold
+	lineageTag: b605d38a-07dd-457a-a891-41fdd0394818
 
 	column periodo
 		dataType: dateTime
 		formatString: dd/mm/yyyy
+		lineageTag: d5c69231-5685-4ab2-a81b-043d41e1b26a
 		summarizeBy: none
 		sourceColumn: periodo
 
+		variation Variação
+			isDefault
+			relationship: e619078b-d378-4c0a-b92f-34015e88bc98
+			defaultHierarchy: LocalDateTable_2894994f-83b8-4801-8476-c751d5942a8e.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	column selic
 		dataType: double
+		formatString: 0.00
+		lineageTag: 0d152fcd-bc34-48ba-95fc-b10386f31585
 		summarizeBy: sum
 		sourceColumn: selic
 
 	column ipca
 		dataType: double
+		formatString: 0.00
+		lineageTag: 72831a7d-ba13-4686-9cfd-28c6cc44ded5
 		summarizeBy: sum
 		sourceColumn: ipca
 
 	column dolar_medio
 		dataType: double
+		formatString: 0.00
+		lineageTag: b1b2c044-bf24-4306-8407-4577c9bc509b
 		summarizeBy: sum
 		sourceColumn: dolar_medio
 
 	column igpm
 		dataType: double
+		formatString: 0.00
+		lineageTag: 264a63de-092d-4330-af21-66b31c4fc4e5
 		summarizeBy: sum
 		sourceColumn: igpm
-
-	measure 'Selic Atual' = LASTNONBLANKVALUE(Gold[periodo], MAX(Gold[selic]))
-		formatString: 0.00
-
-	measure 'Dólar Atual' = LASTNONBLANKVALUE(Gold[periodo], MAX(Gold[dolar_medio]))
-		formatString: 0.00
-
-	measure 'IPCA 12m' =
-			VAR UltimaData = MAXX(FILTER(ALLSELECTED(Gold), NOT ISBLANK(Gold[ipca])), Gold[periodo])
-			VAR Janela = FILTER(ALLSELECTED(Gold), Gold[periodo] > EDATE(UltimaData, -12) && Gold[periodo] <= UltimaData)
-			RETURN IF(COUNTROWS(Janela) = 12, PRODUCTX(Janela, 1 + Gold[ipca] / 100) - 1)
-		formatString: 0.00%
-
-	measure 'Juro Real' = DIVIDE(1 + [Selic Atual] / 100, 1 + [IPCA 12m]) - 1
-		formatString: 0.00%
 
 	partition Gold = m
 		mode: import

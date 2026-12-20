@@ -2,7 +2,23 @@ model Model
 	culture: en-US
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
 
+annotation PBI_QueryOrder = ["_Medidas","Gold","Execucoes","Testes"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table _Medidas
 ref table Gold
 ref table Execucoes
 ref table Testes
+ref table DateTableTemplate_257fbfdd-7cfd-456f-8d76-a5f630b7b0a9
+ref table LocalDateTable_2894994f-83b8-4801-8476-c751d5942a8e
+ref table LocalDateTable_5ad972f8-85d5-4ca2-92ed-7068ec8e6df0
+ref table LocalDateTable_4aae994a-a8e5-4a76-8ba5-12aaf374802b
+ref table LocalDateTable_bf6b1ed9-0fed-4e88-a0b0-c3d91a37778d
+
