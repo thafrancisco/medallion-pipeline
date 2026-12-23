@@ -1,4 +1,46 @@
 run_id,checked_at,layer,check_name,target,severity,passed,failed_rows,details
+20261223T165700-0a7c99,2026-12-23 16:57:03.976591,gold,column_not_empty,igpm,error,true,0,107 valores
+20261223T165700-0a7c99,2026-12-23 16:57:03.975774,gold,column_not_empty,dolar_medio,error,true,0,108 valores
+20261223T165700-0a7c99,2026-12-23 16:57:03.974867,gold,column_not_empty,ipca,error,true,0,107 valores
+20261223T165700-0a7c99,2026-12-23 16:57:03.973948,gold,column_not_empty,selic,error,true,0,108 valores
+20261223T165700-0a7c99,2026-12-23 16:57:03.972966,gold,has_rows,painel_macro,error,true,0,108 linhas
+20261223T165700-0a7c99,2026-12-23 16:57:03.962844,silver,freshness,selic,error,true,0,ultimo dado 2026-12-23 (0 dias; limite 10)
+20261223T165700-0a7c99,2026-12-23 16:57:03.961935,silver,freshness,ipca,error,true,0,ultimo dado 2026-11-01 (52 dias; limite 75)
+20261223T165700-0a7c99,2026-12-23 16:57:03.961006,silver,freshness,igpm,error,true,0,ultimo dado 2026-11-01 (52 dias; limite 75)
+20261223T165700-0a7c99,2026-12-23 16:57:03.960052,silver,freshness,dolar,error,true,0,ultimo dado 2026-12-23 (0 dias; limite 10)
+20261223T165700-0a7c99,2026-12-23 16:57:03.956969,gold,config_valid,painel_macro,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.955021,silver,table_not_null,series_long,error,true,0,nulos na tabela
+20261223T165700-0a7c99,2026-12-23 16:57:03.953988,silver,table_unique_key,series_long,error,true,0,chave duplicada na tabela
+20261223T165700-0a7c99,2026-12-23 16:57:03.945124,silver,range,ibcbr,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.944232,silver,unique_key,ibcbr,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.943392,silver,not_null,ibcbr,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.942567,silver,schema_contract,ibcbr,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.941763,bronze,api_contract,ibcbr,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.940895,silver,range,inpc,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.940012,silver,unique_key,inpc,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.93912,silver,not_null,inpc,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.938295,silver,schema_contract,inpc,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.937463,bronze,api_contract,inpc,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.935588,silver,range,igpm,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.934572,silver,unique_key,igpm,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.93374,silver,not_null,igpm,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.932823,silver,schema_contract,igpm,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.93191,bronze,api_contract,igpm,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.931125,silver,range,ipca,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.930261,silver,unique_key,ipca,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.929414,silver,not_null,ipca,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.928521,silver,schema_contract,ipca,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.927672,bronze,api_contract,ipca,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.926824,silver,range,dolar,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.925832,silver,unique_key,dolar,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.924912,silver,not_null,dolar,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.923931,silver,schema_contract,dolar,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.922933,bronze,api_contract,dolar,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.921306,silver,range,selic,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.756202,silver,unique_key,selic,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.755251,silver,not_null,selic,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.754095,silver,schema_contract,selic,error,true,0,""
+20261223T165700-0a7c99,2026-12-23 16:57:03.752387,bronze,api_contract,selic,error,true,0,""
 20261222T171908-6cd833,2026-12-22 17:19:14.32087,gold,column_not_empty,igpm,error,true,0,107 valores
 20261222T171908-6cd833,2026-12-22 17:19:14.319966,gold,column_not_empty,dolar_medio,error,true,0,108 valores
 20261222T171908-6cd833,2026-12-22 17:19:14.319126,gold,column_not_empty,ipca,error,true,0,107 valores
