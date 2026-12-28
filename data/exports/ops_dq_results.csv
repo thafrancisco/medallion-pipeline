@@ -1,4 +1,46 @@
 run_id,checked_at,layer,check_name,target,severity,passed,failed_rows,details
+20261228T202658-bc6e0c,2026-12-28 20:27:01.958032,gold,column_not_empty,igpm,error,true,0,107 valores
+20261228T202658-bc6e0c,2026-12-28 20:27:01.956899,gold,column_not_empty,dolar_medio,error,true,0,108 valores
+20261228T202658-bc6e0c,2026-12-28 20:27:01.955788,gold,column_not_empty,ipca,error,true,0,107 valores
+20261228T202658-bc6e0c,2026-12-28 20:27:01.954756,gold,column_not_empty,selic,error,true,0,108 valores
+20261228T202658-bc6e0c,2026-12-28 20:27:01.953458,gold,has_rows,painel_macro,error,true,0,108 linhas
+20261228T202658-bc6e0c,2026-12-28 20:27:01.941687,silver,freshness,selic,error,true,0,ultimo dado 2026-12-28 (0 dias; limite 10)
+20261228T202658-bc6e0c,2026-12-28 20:27:01.940329,silver,freshness,ipca,error,true,0,ultimo dado 2026-11-01 (57 dias; limite 75)
+20261228T202658-bc6e0c,2026-12-28 20:27:01.939193,silver,freshness,igpm,error,true,0,ultimo dado 2026-11-01 (57 dias; limite 75)
+20261228T202658-bc6e0c,2026-12-28 20:27:01.938057,silver,freshness,dolar,error,true,0,ultimo dado 2026-12-28 (0 dias; limite 10)
+20261228T202658-bc6e0c,2026-12-28 20:27:01.934295,gold,config_valid,painel_macro,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.932168,silver,table_not_null,series_long,error,true,0,nulos na tabela
+20261228T202658-bc6e0c,2026-12-28 20:27:01.930915,silver,table_unique_key,series_long,error,true,0,chave duplicada na tabela
+20261228T202658-bc6e0c,2026-12-28 20:27:01.921425,silver,range,ibcbr,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.920381,silver,unique_key,ibcbr,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.919165,silver,not_null,ibcbr,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.918117,silver,schema_contract,ibcbr,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.917076,bronze,api_contract,ibcbr,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.915996,silver,range,inpc,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.914905,silver,unique_key,inpc,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.91385,silver,not_null,inpc,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.912669,silver,schema_contract,inpc,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.909761,bronze,api_contract,inpc,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.908728,silver,range,igpm,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.907662,silver,unique_key,igpm,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.906382,silver,not_null,igpm,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.905318,silver,schema_contract,igpm,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.904255,bronze,api_contract,igpm,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.903148,silver,range,ipca,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.902074,silver,unique_key,ipca,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.90105,silver,not_null,ipca,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.899883,silver,schema_contract,ipca,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.898813,bronze,api_contract,ipca,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.897734,silver,range,dolar,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.896626,silver,unique_key,dolar,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.895544,silver,not_null,dolar,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.894313,silver,schema_contract,dolar,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.893089,bronze,api_contract,dolar,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.892024,silver,range,selic,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.890878,silver,unique_key,selic,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.889681,silver,not_null,selic,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.888183,silver,schema_contract,selic,error,true,0,""
+20261228T202658-bc6e0c,2026-12-28 20:27:01.8868,bronze,api_contract,selic,error,true,0,""
 20261225T165615-e7a25a,2026-12-25 16:56:19.389861,gold,column_not_empty,igpm,error,true,0,107 valores
 20261225T165615-e7a25a,2026-12-25 16:56:19.388747,gold,column_not_empty,dolar_medio,error,true,0,108 valores
 20261225T165615-e7a25a,2026-12-25 16:56:19.387687,gold,column_not_empty,ipca,error,true,0,107 valores
